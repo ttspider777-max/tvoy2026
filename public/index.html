@@ -1,0 +1,416 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover"><title>Твой 2026</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:white;background:radial-gradient(ellipse at 50% 30%,#35acff,#116ae3 58%,#0643b3);font:16px/1.35 system-ui;text-align:center}body:before{content:'';position:fixed;inset:0;pointer-events:none;opacity:.13;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='190' fill='none' stroke='white' stroke-width='1.6' stroke-linejoin='round'%3E%3Cpath d='M10 28L48 10 39 45 27 34 21 41 22 31Z M22 31L40 17 27 34 M126 97l7 10 12-1-7 10 4 12-12-5-10 7 2-13-9-8 12-2Z M29 142q-17-20 1-23 8 0 9 10 12-11 17 0 3 10-19 20Z M127 26q21 0 18 15t-19 13l-9 5 1-8q-17-19 9-25Z M68 76l7 16 16-7-7-16Z M75 79l1-17 13 5M87 169h10m-5-5v10M11 86h10m-5-5v10'/%3E%3Ccircle cx='166' cy='161' r='4'/%3E%3Ccircle cx='79' cy='32' r='3'/%3E%3C/svg%3E")}
+body{background:#386ee6;isolation:isolate;overflow-x:hidden;font:16px/1.35 "Segoe UI",Arial,sans-serif}
+body:after{content:'';position:fixed;inset:0;z-index:-3;background:radial-gradient(ellipse at 48% 32%,#ffffff32,transparent 48%),linear-gradient(124deg,var(--a),var(--b))}
+body:before{z-index:-2;opacity:.115;background-size:160px 169px}
+#snow{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:-1}
+#snow span{position:absolute;top:-35px;color:white;opacity:.54;animation:fall linear infinite;text-shadow:0 0 7px white}
+@keyframes fall{to{transform:translate(24px,110vh) rotate(250deg)}}
+main{width:100%;max-width:460px;margin:auto;padding: max(16px,env(safe-area-inset-top)) 17px max(16px,env(safe-area-inset-bottom));min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;position:relative}
+nav{display:flex;gap:4px}i{height:3px;flex:1;background:#ffffff42;border-radius:4px}i.on{background:white}
+section{margin:auto 0;padding:16px 0;position:relative}
+button,label{border:0;background:none;color:white;padding:0;cursor:pointer;font:700 16px "Segoe UI",Arial;touch-action:manipulation}
+button:active{transform:scale(.97)}button:disabled{opacity:.42}
+#tag,.chip,.glass,.ghost,.tile{border:1px solid #ffffff50;background:#ffffff24;box-shadow:inset 0 1px 3px #ffffff10;border-radius:18px}
+#tag{display:inline-block;font:900 13px "Arial Black","Segoe UI Black",system-ui;letter-spacing:.045em;padding:6px 16px;border-radius:40px;text-transform:uppercase}
+#stage{position:relative;margin:14px auto;display:grid;place-items:center;isolation:isolate}
+#stage:before{content:'';position:absolute;inset:-12% 10%;background:radial-gradient(closest-side,#fff6,transparent);z-index:-1}
+#pet{display:block;position:relative;line-height:0}#duck{height:auto;width:min(51vw,23vh,195px);overflow:visible;filter:drop-shadow(0 6px 8px #50245a23)}
+#speech{position:absolute;top:3%;z-index:3;pointer-events:none;border-radius:50px;background:white;color:#1b4371;padding:7px 12px;font-weight:bold;font-size:13px}#speech:empty{display:none}
+#yearBg{display:none}.intro #yearBg{display:block;position:absolute;z-index:-1;color:transparent;-webkit-text-stroke:2px #ffffff40;font:1000 min(35vw,158px)/1 Arial;letter-spacing:-.08em;padding-right:.08em}
+h1,.big,.tile b,.heavy{font-family:"Arial Black","Segoe UI Black",system-ui;font-weight:1000;letter-spacing:-.035em;line-height:1.04;margin:0;overflow-wrap:anywhere}
+h1{font-size:clamp(25px,8vw,37px);text-wrap:balance}.intro h1{font-size:clamp(34px,10.4vw,47px);line-height:1.01}
+em{display:block;font-style:normal;color:#ffe69a}
+p{margin:10px auto;max-width:359px;line-height:1.36;text-wrap:balance}
+small{display:block;font-size:12px;line-height:1.35;margin:10px auto 0;color:#fff;max-width:355px;text-wrap:balance}
+.big{font-size:clamp(44px,13vw,68px);margin:10px 0}.big sub{font-size:.46em;vertical-align:baseline}
+.grid,.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px auto 0}
+.chip{display:flex;justify-content:center;align-items:center;font-size:14px;font-weight:750;gap:7px;padding:7px 2px;border-radius:30px}
+#hold{width:118px;height:118px;border-radius:50%;margin:35px auto 23px;display:grid;place-items:center;position:relative;background:conic-gradient(#ff507f var(--p,0%),#ffffff50 0);box-shadow:0 8px 27px #1a297640;touch-action:none;user-select:none;-webkit-touch-callout:none}
+#hold:after,#hold:before{position:absolute;content:'';border:2px solid #ffffff65;inset:-2px;border-radius:50%;animation:pulse 2.6s infinite}
+#hold:before{animation-delay:-1.3s}
+@keyframes pulse{to{transform:scale(1.48);opacity:0}}
+#hold svg{width:106px;height:106px;padding:20px;background:linear-gradient(140deg,white,#fff1fc);border-radius:50%;pointer-events:none}
+#hint{font-weight:650;font-size:15px;margin-bottom:0}
+footer{display:grid;gap:10px;grid-template-columns:1fr 2fr;padding-top:10px}
+footer button,.actions button,.primary,.ghost{padding:15px 6px;border-radius:16px;min-height:50px}
+.primary{background:white;color:#181d34;box-shadow:0 8px 22px #12285b20}
+.glass{padding:12px 15px;margin-top:12px}.row{display:flex;justify-content:space-between;align-items:center;text-align:left;gap:10px;padding:9px 0;font-size:15px}.row+.row{border-top:1px solid #ffffff42}
+.row b{text-align:right}.tile{padding:15px 4px;font-size:13px}.tile b{display:block;font-size:31px;margin:5px 0}
+.light{background:white;color:#21233d}.bar{height:10px;background:#ffffff40;border-radius:20px;overflow:hidden;margin:12px 0}.bar div{height:100%;background:#ffe27d;border-radius:20px;transform-origin:left;animation:fill 1s ease-out}
+@keyframes fill{from{transform:scaleX(0)}}
+#avatar{display:none}.greet #avatar{display:grid;place-items:center;border-radius:50%;width:122px;height:122px;background:#5063d1 center/cover;border:4px solid white;font-size:49px;font-weight:900;box-shadow:0 8px 32px #37236b40}
+.greet #stage{margin:42px auto 49px}.greet #pet{position:absolute;bottom:-28px;left:57%}.greet #duck{width:82px}
+#reveal{width:100%;min-height:110px;padding:18px;font-size:19px}
+#goals{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:15px 0}#goals button{padding:9px 13px;font-size:14px}
+#goals [aria-pressed=true]{background:white;color:#303577}
+#savePlan,label{display:block;width:100%;margin-top:10px;font-size:15px}label{text-decoration:underline;text-underline-offset:4px}
+#err{font-size:14px;margin-top:8px}#err:empty,footer[hidden],nav[hidden]{display:none}
+.final #duck,.plan #duck{width:min(27vw,13vh)}.final #stage,.plan #stage{margin:6px auto}
+.final .tile{padding:8px}.final .tile b{font-size:25px}.final .glass{margin-top:8px;padding:10px}.final h1{font-size:29px}
+.actions .wide{grid-column:span 2}.actions button{font-size:15px;min-height:40px;padding:10px}
+.spark{position:fixed;pointer-events:none;font-size:24px;z-index:10}dialog button{display:block;margin:10px auto}
+@media(max-height:710px){#duck{width:min(38vw,19vh)}section{padding:7px 0}#stage{margin:7px auto}#hold{width:91px;height:91px;margin:22px auto 15px}#hold svg{width:82px;height:82px;padding:14px}.intro h1{font-size:32px}.chip{padding:4px}p{font-size:15px}.grid{margin-top:9px}.final #stage{display:none}}
+@media(prefers-reduced-motion:reduce){*,:before,:after{animation:none!important}#snow{display:none}}
+@keyframes beat{0%,55%,100%{transform:translateY(0)}20%{transform:translateY(-13px) scale(1.12)}35%{transform:translateY(-8px) scale(.96)}}
+@keyframes talk{0%,8%,16%,100%{transform:scaleY(1)}4%,12%{transform:scaleY(.6)}}
+main{overflow-x:clip}
+@media(max-height:710px){#goals{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:9px auto}#goals button{font-size:13px;padding:7px 2px}.plan #tag{font-size:11px}.plan #duck{width:63px}.plan #savePlan{padding:9px;min-height:36px}.plan p{margin:5px auto}#content .glass{margin-top:8px;padding:9px}.final #stage{display:grid}.final #duck{width:55px}.final .actions{gap:6px}.final .tile{padding:5px}.final .glass{font-size:14px}.final .grid{margin-top:5px}}
+#happy,.joy #eyes{display:none}.joy #happy{display:block}
+#duck{width:min(68vw,30vh,275px);width:min(68vw,30dvh,275px)}
+section{padding:10px 0}h1{font-size:clamp(32px,5.4vh,48px);font-size:clamp(32px,5.4dvh,48px);margin:7px 0}
+p{line-height:1.45;margin:10px auto}button:active{transform:scale(.97)}
+.spark{pointer-events:none;position:fixed;z-index:10;font-size:26px;line-height:1}
+@media(max-height:735px){#duck{width:22vh;width:22dvh}p{font-size:15px}header{margin-top:4px}button.primary{padding:14px}small{margin:7px auto}}
+@media(prefers-reduced-motion:no-preference){
+#eyes,#heart,#beak{transform-box:fill-box;transform-origin:center}
+#eyes{animation:blink 4s infinite}#heart{animation:beat 1.65s infinite}
+#wing{transform-origin:80px 195px;animation:none}
+#beak{animation:talk 3s infinite}
+@keyframes blink{0%,43%,49%,100%{transform:scaleY(1)}46%{transform:scaleY(.06)}}
+}
+.intro .chip{padding:3px 4px;gap:6px;white-space:nowrap;font-size:clamp(12px,3.7vw,15px)}
+.duckBadge{width:36px;height:36px;flex-shrink:0;filter:drop-shadow(0 1px 1px #10589066)}
+@media(max-height:710px),(max-width:350px){.duckBadge{width:30px;height:30px}.intro .chip{padding:1px 2px;gap:4px}}
+</style><div id="snow" aria-hidden="true"></div><main><nav></nav><section><div id="tag"></div><div id="stage"><div id="yearBg">2026</div><div id="avatar"></div><div id="speech" aria-live="polite"></div>
+<button id="pet" aria-label="Погладить утку">
+<svg id="duck" xmlns="http://www.w3.org/2000/svg" width="300" height="270" viewBox="0 0 300 270" style="height:auto">
+<ellipse cx="157" cy="247" rx="99" ry="11" fill="#064da9" opacity=".23"/>
+<g stroke-linecap="round" stroke-linejoin="round">
+<g id="actor"><g id="body">
+<path d="M66 180C38 136 50 44 131 32Q118 8 153 23Q190 3 182 32C265 43 272 136 246 172Q274 194 268 226C239 254 85 255 51 228Q45 201 66 180Z" fill="#ffda32" stroke="#f5940b" stroke-width="6"/>
+<path d="M78 93Q92 53 139 47" fill="none" stroke="#fff9cd" stroke-width="8"/>
+<path d="M209 58Q244 81 243 122M242 186Q252 201 251 215" fill="none" stroke="#ffed70" stroke-width="6"/>
+<path d="M215 227Q212 207 201 201" fill="none" stroke="#f59b11" stroke-width="5"/>
+<g id="face">
+<g id="eyes" fill="#281816"><ellipse cx="111" cy="122" rx="13" ry="17"/><ellipse cx="199" cy="122" rx="13" ry="17"/>
+<g fill="white"><circle cx="107" cy="116" r="4.3"/><circle cx="195" cy="116" r="4.3"/></g></g>
+<path id="happy" display="none" d="M97 125Q111 101 125 125M185 125Q199 101 213 125" fill="none" stroke="#392316" stroke-width="7"/>
+<path d="M81 148h17m113 0h17" stroke="#ff9c54" stroke-width="12"/>
+<g id="beak"><path d="M133 149C144 138 141 129 155 129S166 138 177 149C195 176 115 176 133 149Z" fill="#ff7921" stroke="#d8460b" stroke-width="5"/>
+<path d="M140 148l7-10" stroke="#ffca81" stroke-width="5"/><ellipse cx="155" cy="155" rx="7" ry="6" fill="#ae3008"/></g></g></g>
+<g id="wing"><path d="M85 193Q61 155 17 174C4 182 11 189 24 190Q58 197 51 226" fill="#ffda32" stroke="#f5940b" stroke-width="6"/><path d="M23 181Q35 175 47 178" stroke="#fff8cb" stroke-width="6"/></g>
+<g id="heart"><path d="M43 149C30 137 2 123 12 104Q23 85 43 104Q63 84 74 105C83 121 56 139 43 149Z" fill="#ff364a" stroke="#c92034" stroke-width="5"/><path d="M20 114Q20 105 29 105" fill="none" stroke="white" stroke-width="5"/></g>
+<g id="props"></g></g><path d="M256 30q2 17 17 19-15 2-17 19-2-17-17-19 15-2 17-19M59 37q2 12 12 14-10 2-12 14-2-12-12-14 10-2 12-14" fill="white"/>
+</g></svg></button>
+</div><h1></h1><div id="content"></div></section><footer><button class="ghost" id="prev">Назад</button><button class="primary" id="next">Продолжить</button></footer><div id="err" role="status"></div></main><script>if(location.protocol!=='file:'&&location.pathname!='/demo')document.write('<script src="https://telegram.org/js/telegram-web-app.js"><\/script>')</script>
+<script>
+const $=s=>document.querySelector(s),tg=window.Telegram?.WebApp,demo=location.protocol==='file:'||location.pathname==='/demo'
+tg?.ready();tg?.expand();tg?.setHeaderColor('#167ce8')
+let i=0,v={},stats=[],startX
+const pretty=n=>n==null?'—':n.toLocaleString('ru')
+const labels=['Фото','Имя пользователя','Описание','Эмодзи-статус','Личный канал']
+const sample={id:0,name:'Саша',reg:18,unique:4,ton:2,year:12,score:80,level:5,features:[true,true,true,true,false],link:'https://t.me/Tvoy2026app',stars:820,peak:10,peakCount:6,senders:5,unknown:3,notes:4,leader:'Миша',top:3,rare:{title:'Snow Globe',number:284,model:'Moonlight',rate:23},rating:{level:2,rating:4200,current_level_rating:3000,next_level_rating:5000}}
+const goals=['Больше гулять','Сделать свой проект','Читать книги','Найти хобби','Меньше скроллить','Чаще видеться','Заняться спортом','Выучить язык']
+let plan=[],loading=false,deck=[],unlocked=false
+const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+const rows=arr=>'<div class="glass">'+arr.map(([k,n])=>'<div class="row"><span>'+esc(k)+'</span><b>'+esc(n)+'</b></div>').join('')+'</div>'
+const tiles=arr=>'<div class="grid">'+arr.map(([k,n,l],j)=>'<div class="tile '+(j===1?'light':'')+'">'+esc(k)+'<b>'+esc(n)+'</b>'+esc(l)+'</div>').join('')+'</div>'
+const big=(n,u='')=>'<div class="big"><span data-num="'+n+'">'+pretty(n)+'</span><sub> '+u+'</sub></div>'
+const predictions=['В 2027 году ваш чат всё-таки выберет дату встречи. И даже место!','Из одного «а давай» в чате вырастет целый проект.','У тебя появится стикер, который заменит половину слов.','Случайный ответ на историю станет началом большой дружбы.']
+const award=()=>v.unique>=3?'Хранитель редкостей':v.year>5?'Магнит для подарков':v.score>=80?'Стилист профиля':'Свободная утка'
+const planKey=()=>'duck2027:'+v.id
+function duckBadge(index){
+ const eye=(x,y)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="3.9" ry="5.5" fill="#281813"/><circle cx="'+(x-1)+'" cy="'+(y-2)+'" r="1.45" fill="white"/>'
+ const poses=[
+ '<path fill="#ff355c" stroke="#ae173e" d="M37 46h31v23H37zM35 42h35v8H35zM52 42C29 32 49 22 52 42C59 22 76 34 52 42Z"/><path stroke="#fff094" stroke-width="6" d="M52 43v24"/><path fill="#ffdc38" stroke="#e2840e" d="M27 58q15-13 18-3t-16 9"/>',
+ '<path fill="#ffb828" stroke="#d87908" d="M16 21L11 5l15 7L35 1l10 11L60 5l-6 16Z"/><path stroke="#fff59a" d="M20 17h30"/><circle cx="35" cy="13" r="4" fill="#f53158"/><path stroke="#7846bf" stroke-width="7" d="M22 51l14 11 15-11"/><circle cx="36" cy="62" r="9" fill="#ffb522" stroke="#de7304"/><path fill="white" d="M36 55l2 5h5l-4 3 2 5-5-3-5 3 2-5-4-3h5Z"/>',
+ '<path stroke="#292358" stroke-width="8" d="M51 46l15 17"/><circle cx="43" cy="35" r="15" fill="#7ef4ff" fill-opacity=".29" stroke="#252345" stroke-width="5"/><path d="M34 30q2-5 7-5" stroke="white" stroke-width="4" fill="none"/><ellipse cx="54" cy="58" rx="8" ry="6" fill="#ffda38" stroke="#e48b09"/>',
+ '<g transform="rotate(10 54 50)"><rect x="36" y="34" width="32" height="33" rx="5" fill="white" stroke="#2050a6"/><path stroke="#fa4b61" stroke-width="8" d="M40 40h24"/><path stroke="#27426f" stroke-width="4" d="M44 31v7m16-7v7"/><path fill="none" stroke="#00aa82" stroke-width="5" d="M44 53l6 6 11-12"/></g><path fill="#ffda38" stroke="#e48b09" d="M25 57q12-14 17-5t-15 11"/>'
+ ]
+ const eyes=[eye(15,30)+'<path d="M32 31q4-8 9 0" fill="none" stroke="#32170a" stroke-width="4"/>','<path d="M19 36q5-10 10 0m13 0q5-10 10 0" fill="none" stroke="#341810" stroke-width="4"/>',eye(15,34)+eye(43,35),eye(14,32)+eye(35,32)]
+ return '<svg class="duckBadge" aria-hidden="true" viewBox="-4 -4 82 82" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><g transform="translate('+[0,6,0,-1][index]+' '+[0,5,3,1][index]+')"><path d="M9 49C-5 27 9 10 24 10Q19 1 32 8Q43 1 40 12C55 16 60 34 52 47Q63 56 60 64Q34 74 5 64Q2 54 9 49Z" fill="#ffdc30" stroke="#e88806"/><path d="M10 24q3-7 11-8" stroke="#fff7b2" stroke-width="4" fill="none"/></g>'+eyes[index]+'<ellipse cx="'+[24,35,26,23][index]+'" cy="'+[40,44,44,42][index]+'" rx="8" ry="4.8" fill="#ff7219" stroke="#d8490a"/>'+poses[index]+'</svg>'
+}
+
+function build(){
+ const total=v.reg==null?null:v.reg+v.unique,r=v.rating,rare=v.rare
+ const pct=r&&r.next_level_rating!=null?Math.min(100,Math.max(0,Math.round((r.rating-r.current_level_rating)*100/Math.max(1,r.next_level_rating-r.current_level_rating)))):100
+ const peak=v.peakCount?'Пик за год · '+['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'][v.peak]+' · '+v.peakCount:''
+ const days=Math.max(0,Math.min(365,Math.floor((Date.now()-Date.UTC(2026,0,1))/86400000)+1))
+ const pages=[]
+ function add(key,tag,title,html,colors,kind=''){pages.push({key,tag,title,html,colors,kind})}
+ add('party','Итоги 2026','Твой год<em>в Telegram</em>','<div class="grid">'+['Подарки','Уровень','Факты года','План 2027'].map((t,j)=>'<div class="chip">'+duckBadge(j)+'<span>'+t+'</span></div>').join('')+'</div><button id="hold" aria-label="Удерживай, чтобы открыть итоги">'+finger+'</button><p id="hint">Удерживай палец на отпечатке</p><small>'+(demo?'Демо · вымышленные данные':'При запуске админ увидит оценку и число подарков. Удаление через /delete. Биометрия не считывается.')+'</small>','#42b3f5 #316fe4','intro')
+ add('hello','Итоги 2026','Привет,<br>'+esc(v.name)+'!','<p>Пора вспомнить твой год в Telegram. Я уже пересчитал подарки и приготовил кое-что на 2027-й.</p>','#649aff #7233dd','greet')
+ add('clock','Факт года','Время летит!',big(days*24,'ч')+'<p>Столько часов в днях 2026 года по сегодняшний день. А сколько из них ушло на «сейчас скину один мем»?</p><small>Календарное время с 1 января по UTC</small>','#53bdf5 #285cc3')
+ add('gift','Подарки года',v.year?'Тебя ценят!':'Полка подарков',(v.year==null?'<p>Telegram не вернул данные о подарках.</p>':'<p>Подарков с датой отправки в 2026 году</p>')+big(v.year)+tiles([['До 2026',total==null?'—':pretty(total-v.year),'в коллекции'],['Сейчас',pretty(total),'всего видно']])+'<p>'+peak+'</p><small>Учитываются только доступные сейчас подарки.</small>','#f474b0 #9c2cba')
+ add('love','Кто дарил',v.leader?'Чаще всех —<br>'+esc(v.leader):'Тайные сюрпризы','<p>'+(v.top?'От этого человека за год — '+v.top+'. Повод отправить сердечко!':'У некоторых сюрпризов нет подписи.')+'</p>'+rows([['Дарителей с именем',pretty(v.senders)],['Отправитель неизвестен',pretty(v.unknown)],['С посланием',pretty(v.notes)]])+'<small>По видимым подаркам за 2026 год</small>','#ff745c #bd225d')
+ add('toss','Коллекция','Твои подарки',big(v.stars,'★')+'<p>Сумма цен отправки обычных подарков в звёздах</p>'+rows([['Обычные',pretty(v.reg)],['Уникальные',pretty(v.unique)],['Из них с отметкой TON',pretty(v.ton)]])+'<small>Цены из Telegram. Рыночную стоимость коллекции не рассчитываем.</small>','#ffa536 #d24145')
+ add('gem','Редкости',rare?esc(rare.title)+' #'+esc(rare.number):'Уникальные подарки',rare?big(rare.rate/10,'%')+'<p>Такова редкость модели «'+esc(rare.model)+'» при улучшении подарка. Самая редкая среди доступных моделей в твоей коллекции.</p>':big(v.unique)+'<p>Уникальные подарки отличаются моделью, фоном и символом. Данных о редкости пока нет.</p>','#43c4d2 #3050c6')
+ add('medal','Уровень Telegram',r?'Уровень '+r.level:'Твой рейтинг',r?big(r.rating,'очков')+'<div class="glass">'+(r.next_level_rating!=null?'<b>'+pct+'% пути до следующего уровня</b><div class="bar"><div style="width:'+pct+'%"></div></div>Осталось '+pretty(Math.max(0,r.next_level_rating-r.rating))+' очков':'Следующий порог не указан')+'</div><small>Рейтинг, который Telegram показывает для профиля</small>':'<p>Telegram не передал рейтинг. Зато я могу оценить оформление профиля. Достаю лупу!</p>','#8d76fa #4130b9')
+ add('inspect','По версии Кря','Оценка профиля',big(v.score,'/ 100')+'<p>Уровень '+v.level+' из 6. За каждый видимый элемент даю 20 баллов.</p><div class="glass">'+labels.map((l,j)=>(v.features?.[j]?'✓ ':'– ')+l).join(' · ')+'</div><label>Добавить статистику чатов<input hidden type="file" accept=".json"></label><small>result.json из Telegram Desktop обрабатывается только на устройстве.</small>','#408df4 #5344d5')
+ const fun=stats.length?stats:[['Отправлено','✈','Твой самолётик уже вылетел. Если хочешь посчитать отправленные сообщения, добавь экспорт на предыдущем экране.'],['Голосовые','🎙','Девять минут голосового или одно «ок»? Кря предпочитает голосовые. У него всего одно слово.'],['Самый активный день','31.12','Прогноз утки на 31 декабря — чат оживёт за минуту до полуночи. Готовь стикеры!']]
+ fun.forEach(([t,n,d],j)=>add(['send','voice','day'][j],stats.length?(demo?'Пример статистики':'По экспорту'):'Утиные шутки',stats.length?t:['Авиапочта','Подкаст на ходу','Час пик'][j],(stats.length?'<div class="big">'+esc(n)+'</div>':'')+'<p>'+esc(d)+'</p>',['#4bb9e7 #2c5ccb','#ed81ae #9d38c0','#ffa34a #d44f6f'][j]))
+ add('win','Номинация года',award(),'<p>'+({'Хранитель редкостей':'Три уникальных подарка или больше. Уточки уже выстроились на экскурсию!','Магнит для подарков':'Больше пяти подарков за год. Упаковочной бумаги хватит на целую гирлянду!','Стилист профиля':'Оформление на 80 баллов или выше. Даже утка решила сменить аватарку.','Свободная утка':'Твой профиль живёт по своим правилам. Кря одобряет!'})[award()]+'</p>','#ff9860 #e54384')
+ add('future','Прогноз на 2027','Что впереди?','<p>Кря заглянул в будущее. Переверни карточку, чтобы узнать свой шуточный прогноз.</p><button class="glass" id="reveal">✦ Открыть предсказание</button>','#6154d7 #50208f')
+ add('goals','План на 2027','Что попробуем?','<p>Выбери до трёх целей. Они попадут в твою итоговую карточку.</p><div id="goals">'+goals.map((g,j)=>'<button class="chip" data-goal="'+j+'">'+g+'</button>').join('')+'</div><button id="savePlan" class="ghost">Сохранить на устройстве</button>','#25b4b1 #1769c9','plan')
+ add('finale','С наступающим 2027!','Твой 2026',tiles([['Подарков',pretty(total),'за год · '+pretty(v.year)],['Профиль',v.score+'/100','по версии Кря'],['Telegram',r?.level??'—','уровень'],['2026',Math.round(days*100/365)+'%','года прошло']])+'<div class="glass">Номинация года<em class="heavy">'+award()+'</em></div><div class="glass" id="summary"></div><div class="actions"><button class="ghost" id="story">В историю</button><button class="ghost" id="save">В TikTok</button><button class="primary wide" id="share">Отправить друзьям</button><button id="again">Сначала</button><button id="invite">Пригласить</button></div>','#7777f4 #324ecc','final')
+ return pages
+}
+
+
+
+const motion=()=>!matchMedia('(prefers-reduced-motion: reduce)').matches
+let taps=0,countFrame
+function burst(final=false){
+ if(!motion())return
+ const r=$('#duck').getBoundingClientRect()
+ for(let j=0;j<(final?35:10);j++){
+ const s=document.createElement('span')
+ s.className='spark';s.textContent=final?'✦':'♥'
+ s.style.color=['#ffdc45','#ff4768','white','#90ffec'][j%4]
+ s.style.left=(final?Math.random()*innerWidth:r.left+r.width*.22)+'px'
+ s.style.top=(final?-30:r.top+r.height*.46)+'px'
+ document.body.append(s)
+ const dx=(Math.random()-.5)*(final?150:230),dy=final?innerHeight+65:-65-Math.random()*130
+ s.animate([{transform:'scale(.4)'},{opacity:1,offset:.55},{opacity:0,transform:'translate('+dx+'px,'+dy+'px) rotate(140deg)'}],{duration:(final?1650:750)+Math.random()*480,easing:final?'ease-in':'ease-out'}).onfinish=()=>s.remove()
+ }
+}
+$('#pet').onclick=()=>{
+ $('#speech').textContent=['Кря! Ещё разок?','Щекотно же!','Ты нашёл секретную кнопку ♡','Ладно, держи ещё сердечко!'][taps++%4]
+ if(motion())$('#pet').animate([{transform:'scale(1)'},{transform:'scale(1.09,.9) rotate(-5deg)'},{transform:'translateY(-13px)'},{transform:'none'}],{duration:420})
+ burst()
+}
+const props={
+ gift:'<g stroke="#b62946" stroke-width="3"><rect x="17" y="114" width="57" height="46" rx="6" fill="#ff5369"/><path d="M45 115v44" stroke="#fff1a5" stroke-width="10"/><g id="lid"><path d="M45 109C2 91 39 69 45 109C53 65 88 95 45 109" fill="#ffcd38"/><rect x="12" y="105" width="67" height="16" rx="4" fill="#ff7989"/><path stroke="#fff1a5" stroke-width="10" d="M45 107v12"/></g></g><path id="shine" fill="#fff" d="M46 76Q48 95 62 98Q48 102 46 120Q43 102 29 98Q43 95 46 76"/>',
+ toss:'<g id="parcel" stroke="#5236ae" stroke-width="3"><rect x="21" y="118" width="46" height="39" rx="6" fill="#9562ff"/><rect x="17" y="110" width="54" height="14" rx="4" fill="#bb97ff"/><path stroke="white" stroke-width="8" d="M44 112v43"/></g>',
+ gem:'<g id="jewel" stroke="#1454c9" stroke-width="3"><path fill="#48dcff" d="M9 112L25 93H62L78 112L44 153Z"/><path fill="#c8ffff" d="M10 112H77L44 153L30 112L44 94L57 112L44 153"/><path d="M57 112H77L44 153Z" fill="#3786ff"/></g><path id="glint" fill="white" d="M63 74Q64 94 82 96Q64 98 63 118Q61 98 44 96Q61 94 63 74"/>',
+ send:'<g id="plane" stroke="#1271c7" stroke-width="3"><path fill="white" d="M8 116L82 81L61 148L41 133L28 144L30 125Z"/><path fill="#85ceff" d="M30 125L69 94L41 133L28 144Z"/></g>',
+ voice:'<g id="mic" stroke="#35356b" stroke-width="4"><rect x="43" y="114" width="15" height="58" rx="7" fill="#6865b3"/><circle cx="51" cy="114" r="20" fill="#d8e6ff"/><path d="M33 109h36M33 119h36M51 95v37" stroke-width="2"/></g><path id="sound" fill="none" stroke="white" stroke-width="5" d="M18 104q-9 10 0 20M10 95q-16 20 0 38"/>',
+ day:'<g stroke="#2560be" stroke-width="3"><rect x="13" y="92" width="64" height="66" rx="8" fill="#d9eaff"/><g id="leaf"><rect x="13" y="92" width="64" height="62" rx="8" fill="white"/><path d="M16 104H74" stroke="#ff5264" stroke-width="15"/><path d="M29 87v12M60 87v12" stroke-width="6"/><text id="dayNumber" x="45" y="145" font-size="29" text-anchor="middle" fill="#1250b0" stroke="none" font-family="Arial" font-weight="bold"></text></g></g>',
+ inspect:'<g id="lens" stroke="#223565" stroke-width="7"><path d="M48 167L85 139" stroke-width="13"/><circle cx="110" cy="120" r="32" fill="#a5eaff" fill-opacity=".4"/><path d="M91 115q3-11 13-13" stroke="white" fill="none"/></g>',
+ finale:'<g id="crown" stroke="#dd7410" stroke-width="4"><path d="M120 59L104 15L137 32L154 5L174 32L206 14L192 59Z" fill="#ffdb44"/><path d="M122 50H191" stroke="#fff3a0"/><path d="M154 24l9 11-9 10-9-10Z" fill="#ff4356"/></g><g id="star"><path d="M42 86L53 109L78 112L60 130L65 155L42 143L19 155L24 130L6 112L31 109Z" fill="#ffdf4a" stroke="white" stroke-width="5"/></g>'
+}
+let loops=[]
+function scene(title,n,last){
+ loops.forEach(a=>a.cancel());loops=[]
+ const key=title
+ $('#duck').dataset.scene=key
+ $('#heart').setAttribute('display',key==='hello'?'inline':'none')
+ $('#props').innerHTML=props[key]||''
+ if(key==='day')$('#dayNumber').textContent=n.split('.')[0]
+ if(!motion())return
+ function loop(id,origin,frames,ms){
+ const el=$('#'+id);el.style.transformOrigin=origin
+ loops.push(el.animate(frames.map(transform=>({transform,easing:'ease-in-out'})),{duration:ms,iterations:Infinity}))
+ }
+ const wing=(ms,...angles)=>loop('wing','80px 195px',angles.map(a=>'rotate('+a+'deg)'),ms)
+ const pose=(ms,...frames)=>loop('actor','155px 227px',frames,ms)
+ const look=(ms,...frames)=>loop('face','155px 130px',frames,ms)
+ const rest='none'
+ extra(key,loop,pose,wing,look)
+ switch(key){
+ case 'hello':
+ wing(2450,0,15,2,16,0,0,0);look(2450,rest,'rotate(-6deg)',rest);break
+ case 'gift':
+ loop('lid','14px 116px',[rest,'rotate(-5deg)','rotate(-68deg)','rotate(-68deg)',rest,rest],3000)
+ loop('shine','46px 98px',['scale(0)','scale(0)','scale(.8)','translateY(-42px) scale(1.3)','translateY(-58px) scale(0)','scale(0)'],3000)
+ look(3000,rest,'translate(-7px,5px)','translate(-9px,-6px) scale(1.1)','translate(-8px,-9px)',rest,rest);break
+ case 'toss':
+ wing(2100,0,-8,15,4,0,0)
+ loop('parcel','44px 135px',[rest,'translateY(7px)','translateY(-58px) rotate(185deg)','translateY(-64px) rotate(260deg)','rotate(360deg)','rotate(360deg)'],2100)
+ pose(2100,rest,'scale(1.03,.96)','translateY(-9px)',rest,'scale(1.02,.98)',rest);break
+ case 'gem':
+ loop('jewel','44px 122px',[rest,'translateY(-16px) scaleX(.24)','translateY(-22px) scaleX(-1)','translateY(-12px) scaleX(-.24)',rest],3100)
+ loop('glint','63px 96px',['scale(0)','scale(1.1)','scale(0)','scale(.6)','scale(0)'],1550)
+ look(3100,rest,'translate(-12px,-6px) rotate(-8deg)',rest);break
+ case 'send':
+ wing(2400,0,-9,16,0,0,0)
+ loop('plane','45px 120px',[rest,'translate(-6px,9px)','translate(59px,-57px) rotate(8deg)','translate(240px,-135px) scale(.3)','translate(245px,-140px) scale(0)','scale(0)',rest],2400)
+ look(2400,rest,'translate(-7px,3px)','translate(13px,-9px)',rest);break
+ case 'voice':
+ pose(1300,'rotate(-4deg)','rotate(4deg)','rotate(-4deg)')
+ loop('beak','155px 150px',['scaleY(.5)','scaleY(1.2)','scaleY(.5)'],325)
+ loop('sound','28px 114px',['scale(.5)','scale(1.2)','scale(.5)'],650)
+ loop('mic','50px 166px',['rotate(12deg)','rotate(28deg)','rotate(12deg)'],1300);break
+ case 'day':
+ loop('leaf','45px 99px',[rest,'scaleY(.1)','scaleY(1.05)',rest,rest,rest],2300)
+ pose(2300,rest,rest,'scale(1.05,.94)','translateY(-15px)','scale(1.04,.96)',rest);break
+ case 'inspect':
+ loop('lens','48px 167px',['rotate(-22deg)',rest,rest,'rotate(16deg)',rest,'rotate(-22deg)'],3600)
+ look(3600,'translate(-9px,5px)',rest,rest,'translate(9px,-5px)',rest,'translate(-9px,5px)');break
+ case 'finale':
+ pose(2400,rest,'rotate(-6deg) scale(1,.97)',rest,'rotate(6deg) scale(1,.97)',rest)
+ wing(1200,0,13,0)
+ loop('star','42px 121px',[rest,'translateY(-22px) rotate(18deg)',rest],1200)
+ loop('crown','155px 50px',[rest,'rotate(-8deg)','rotate(6deg)',rest],2400)
+ }
+}
+
+Object.assign(props,{
+ party:'<path d="M92 65L113 2L152 42Z" fill="#ad46dc" stroke="#7128ac" stroke-width="4"/><path d="M104 28L131 48M109 14L132 30" stroke="#ffc742" stroke-width="6"/><circle cx="113" cy="6" r="7" fill="#ffef82"/><g id="horn"><path d="M158 154Q207 171 266 155" fill="none" stroke="#e73878" stroke-width="12"/><path d="M158 154Q207 171 266 155" fill="none" stroke="#ffe05e" stroke-width="12" stroke-dasharray="8 12"/></g>',
+ clock:'<circle cx="46" cy="123" r="34" fill="white" stroke="#4177ea" stroke-width="6"/><path id="hand" d="M46 99v24l16 8" stroke="#244592" stroke-width="6" fill="none"/>',
+ love:'<g id="kiss" stroke="#cc1b48" stroke-width="4" fill="#ff4964"><path d="M46 147Q-5 112 22 96Q34 89 46 103Q58 87 73 97Q95 115 46 147Z"/></g>',
+ medal:'<path d="M14 78L37 122H57L77 78H55L47 100L38 78Z" fill="#e13952"/><g id="coin"><circle cx="47" cy="132" r="29" fill="#ffb628" stroke="#ffed96" stroke-width="5"/><path d="M47 111l7 14 15 1-12 11 4 15-14-8-14 8 4-15-12-11 15-1Z" fill="white"/></g>',
+ win:'<g id="cup" fill="#ffcf32" stroke="#e48b10" stroke-width="5"><path d="M25 92H9Q9 124 35 124M64 92H80Q80 124 54 124" fill="none"/><path d="M19 84H70Q68 130 49 130V149H62V157H26V149H40V130Q21 129 19 84Z"/><path d="M30 93L34 111" stroke="white"/></g>',
+ future:'<circle cx="46" cy="124" r="34" fill="#ae89ff" stroke="#ebccff" stroke-width="4"/><path id="magic" d="M46 97Q47 121 69 124Q48 127 46 150Q43 127 22 124Q43 121 46 97" fill="white"/>',
+ goals:'<g id="list"><rect x="16" y="75" width="60" height="82" rx="8" fill="white" stroke="#139a97" stroke-width="4"/><path d="M32 98h28m-28 15h28m-28 15h19" stroke="#aacce4" stroke-width="6"/><path d="M43 134l9 9 23-26" fill="none" stroke="#10b988" stroke-width="7"/></g>'
+})
+function extra(key,loop,pose,wing,look){
+ switch(key){
+ case 'party':loop('horn','158px 154px',['scaleX(.25)','scaleX(1.1)','scaleX(1)','scaleX(.25)'],1850);pose(1850,'rotate(-5deg)','rotate(5deg)','rotate(-5deg)');wing(930,0,13,0);break
+ case 'clock':loop('hand','46px 123px',['rotate(0deg)','rotate(180deg)','rotate(360deg)'],2300);look(2300,'none','translate(-10px,4px)','none');break
+ case 'love':loop('kiss','46px 125px',['scale(.7)','translateY(-42px) scale(1.2)','scale(.7)'],1900);look(1900,'none','rotate(-7deg)','none');break
+ case 'medal':loop('coin','47px 132px',['scaleX(1)','scaleX(-1)','scaleX(1)'],2700);pose(2700,'none','translateY(-6px)','none');break
+ case 'win':loop('cup','44px 145px',['none','translateY(-27px) rotate(9deg)','none'],1500);wing(1500,0,17,0);pose(1500,'none','translateY(-11px)','none');break
+ case 'future':loop('magic','46px 124px',['rotate(0deg)','scale(.6) rotate(90deg)','rotate(180deg)'],1900);look(1900,'none','translate(-10px,9px)','none');break
+ case 'goals':loop('list','46px 150px',['rotate(-9deg)','rotate(6deg)','rotate(-9deg)'],2000);look(2000,'none','rotate(-9deg)','none');break
+ }
+}
+
+const finger='<svg viewBox="0 0 100 100" fill="none" stroke="url(#ink)" stroke-width="4" stroke-linecap="round"><defs><linearGradient id="ink" x2="0" y2="1"><stop stop-color="#ff5191"/><stop offset="1" stop-color="#ffb332"/></linearGradient></defs><path d="M25 14Q49 -4 75 13M12 30Q45 -10 84 31M7 56Q9 23 43 20M54 20Q89 24 92 56M9 69Q11 63 14 48Q26 15 62 30Q86 41 82 72M16 77Q22 65 22 51Q29 26 58 37Q78 45 74 82M23 83Q31 69 30 55Q33 40 48 42Q68 42 65 88M32 89Q41 71 38 57Q42 43 54 52Q61 57 56 94M43 93Q50 76 47 59"/></svg>'
+for(let j=0;j<28;j++){
+ const flake=document.createElement('span');flake.textContent=j%4?'•':'❄'
+ flake.style.cssText='left:'+Math.random()*99+'%;font-size:'+(7+Math.random()*16)+'px;animation-duration:'+(7+Math.random()*14)+'s;animation-delay:-'+Math.random()*18+'s'
+ $('#snow').append(flake)
+}
+function error(s){$('#err').textContent=s}
+function bindHold(){
+ const el=$('#hold');let start=0,frame
+ const stop=()=>{cancelAnimationFrame(frame);start=0;el.style.removeProperty('--p')}
+ function begin(){
+ if(loading||start)return
+ start=performance.now()
+ function run(t){
+ const p=Math.min(1,(t-start)/1050)
+ el.style.setProperty('--p',p*100+'%')
+ if(p<1)frame=requestAnimationFrame(run)
+ else{stop();launch()}
+ }
+ frame=requestAnimationFrame(run)
+ }
+ el.onpointerdown=e=>{if(e.button===0){el.setPointerCapture(e.pointerId);begin()}}
+ el.onpointerup=el.onpointercancel=stop
+ el.oncontextmenu=e=>e.preventDefault()
+ el.onclick=e=>{if(!e.detail)launch();else if(!loading)$('#hint').textContent='Подержи ещё секунду, пока круг не заполнится'}
+}
+async function launch(){
+ if(loading||i)return
+ loading=true;$('#hint').textContent='Собираю твой год…'
+ try{
+ if(demo)v=sample
+ else{
+ const r=await fetch('/profile',{method:'POST',body:tg?.initData||''})
+ if(!r.ok)throw Error()
+ v=await r.json()
+ }
+ try{plan=JSON.parse(localStorage.getItem(planKey())||'[]').filter(g=>goals.includes(g)).slice(0,3)}catch{plan=[]}
+ stats=demo?[['Отправлено','12 408','Твоих сообщений в 42 чатах. Клавиатура заслужила отпуск!'],['Голосовые','326','Целый сезон твоего подкаста. Кто-то точно слушал на скорости ×2.'],['Самый активный день','19.03','487 сообщений за сутки. Кажется, кто-то написал «есть минутка?»']]:[]
+ deck=build();i=1;draw()
+ }catch{error('Открой через /start в @Tvoy2026app и проверь подписки.');$('#hint').textContent='Удерживай для повтора'}
+ finally{loading=false}
+}
+function moveBy(delta){if(i+delta>0&&i+delta<deck.length){i+=delta;draw(delta)}}
+function next(){deck=build();moveBy(1)}
+function draw(direction=1){
+ const page=deck[i],{kind,key,title,tag,html,colors}=page,last=kind==='final'
+ const [a,b]=colors.split(' ')
+ document.body.style.setProperty('--a',a);document.body.style.setProperty('--b',b)
+ document.body.className=kind
+ $('nav').hidden=!i
+ $('nav').innerHTML=deck.slice(1).map((_,j)=>'<i class="'+(j<i?'on':'')+'"></i>').join('')
+ $('#speech').textContent='';error('')
+ $('#tag').textContent=(demo?'Демо · ':'')+tag
+ $('h1').innerHTML=title;$('#content').innerHTML=html
+ $('#duck').classList.toggle('joy',['voice','win','finale','toss','party'].includes(key))
+ scene(key,key==='day'?stats[2]?.[1]||'31':'',last)
+ $('footer').hidden=!i||last
+ $('#prev').disabled=i===1
+ $('#next').textContent=key==='goals'?'К итогам':'Продолжить'
+ if(!i)bindHold()
+ if(kind==='greet'){
+ const avatar=$('#avatar'),url=tg?.initDataUnsafe?.user?.photo_url
+ avatar.textContent=Array.from(v.name||'К')[0]
+ if(!demo&&url?.startsWith('https://')){
+ const pic=new Image();pic.referrerPolicy='no-referrer';pic.onload=()=>{avatar.textContent='';avatar.style.backgroundImage='url('+JSON.stringify(url)+')'};pic.src=url
+ }
+ }
+ if($('#content input'))$('#content input').onchange=importFile
+ if(key==='future')$('#reveal').onclick=()=>{
+ const el=$('#reveal');el.textContent=predictions[v.id%predictions.length]
+ if(motion())el.animate([{transform:'rotateY(90deg)'},{transform:'rotateY(0deg)'}],{duration:480})
+ burst()
+ }
+ if(key==='goals'){
+ const refresh=()=>document.querySelectorAll('[data-goal]').forEach((el,j)=>{
+ const on=plan.includes(goals[j]);el.setAttribute('aria-pressed',String(on));el.disabled=!on&&plan.length>=3
+ el.onclick=()=>{if(on)plan=plan.filter(g=>g!==goals[j]);else plan.push(goals[j]);refresh();$('#savePlan').textContent='Сохранить на устройстве'}
+ })
+ refresh()
+ $('#savePlan').onclick=()=>{try{localStorage.setItem(planKey(),JSON.stringify(plan));$('#savePlan').textContent='Сохранено ✓'}catch{error('Хранилище недоступно. План останется до закрытия приложения.')}}
+ }
+ if(last){
+ $('#summary').textContent=plan.length?'План на 2027 · '+plan.join(' · '):'План на 2027 можно выбрать шагом раньше'
+ $('#again').onclick=()=>{i=0;draw()}
+ for(const id of ['save','story'])$('#'+id).onclick=()=>poster().catch(()=>error('Не удалось создать PNG. Попробуй сделать скриншот.'))
+ const share=invite=>{
+ const text=(demo?'Демо · ':'')+(invite?'Узнай свои итоги года в Telegram!':'Мой 2026 в Telegram · '+award()+' · Профиль '+v.score+'/100 · Подарков за год '+pretty(v.year))
+ const url='https://t.me/share/url?url='+encodeURIComponent(v.link)+'&text='+encodeURIComponent(text)
+ if(tg?.initData)tg.openTelegramLink(url);else window.open(url,'_blank','noopener')
+ }
+ $('#share').onclick=()=>share(false);$('#invite').onclick=()=>share(true)
+ burst(true)
+ }
+ cancelAnimationFrame(countFrame)
+ if(motion()){
+ $('section').animate([{opacity:0,transform:'translateX('+direction*55+'px) scale(.96)'},{opacity:1,transform:'none'}],{duration:370,easing:'ease-out'})
+ const num=$('[data-num]'),n=Number(num?.dataset.num)
+ if(n>0&&Number.isInteger(n)){
+ const t=performance.now()
+ function tick(now){const k=Math.max(0,Math.min(1,(now-t)/850));num.textContent=pretty(Math.round(n*(1-(1-k)**3)));if(k<1)countFrame=requestAnimationFrame(tick)}
+ countFrame=requestAnimationFrame(tick)
+ }
+ }
+ window.scrollTo(0,0)
+}
+$('#prev').onclick=()=>moveBy(-1);$('#next').onclick=()=>moveBy(1)
+$('section').ontouchstart=e=>startX=e.touches[0].clientX
+$('section').ontouchend=e=>{if(!i)return;const d=e.changedTouches[0].clientX-startX;if(Math.abs(d)>65)moveBy(d>0?-1:1)}
+deck=build()
+
+
+async function importFile(e){
+ try{
+ const f=e.target.files[0];if(!f)return
+ if(f.size>150000000)return error('Файл больше 150 МБ. Экспортируй только 2026 год без медиа.')
+ const data=JSON.parse(await f.text()),id=data.personal_information.user_id
+ if(!id||!demo&&id!=v.id)return error('Нужен экспорт твоего аккаунта.')
+ let total=0,voice=0,chats=0,days={}
+ for(const c of [...data.chats.list,...data.left_chats?.list||[]]){
+ let active=false
+ for(const m of c.messages||[]){
+ if(m.type!=='message'||m.from_id!=='user'+id||!m.date?.startsWith('2026-'))continue
+ active=true;total++;if(m.media_type==='voice_message')voice++
+ const day=m.date.slice(0,10);days[day]=(days[day]||0)+1
+ }if(active)chats++
+ }
+ if(deck[i].key!=='inspect')return
+ stats=[['Отправлено',pretty(total),'Твоих сообщений в '+chats+' чатах по данным экспорта за 2026 год'],['Голосовые',pretty(voice),'Столько раз ты отправлял голосовые. Интересно, кто-нибудь слушал их на обычной скорости?']]
+ const day=Object.keys(days).sort((a,b)=>days[b]-days[a])[0]
+ if(day)stats.push(['Самый активный день',day.slice(8)+'.'+day.slice(5,7),pretty(days[day])+' сообщений за сутки'])
+ next()
+ }catch{error('Не удалось прочитать файл. Выбери полный экспорт в JSON.')}
+}
+async function poster(){
+ const c=document.createElement('canvas');c.width=1080;c.height=1920
+ const x=c.getContext('2d'),g=x.createLinearGradient(0,0,0,1920);g.addColorStop(0,'#2ca8ff');g.addColorStop(1,'#053db1');x.fillStyle=g;x.fillRect(0,0,1080,1920)
+ const img=new Image();img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString($('#duck')));await img.decode()
+ x.drawImage(img,240,240,600,540);x.textAlign='center'
+ function line(s,y,size,color='white'){x.fillStyle=color;x.font='bold '+size+'px Arial';x.fillText(s,540,y,920)}
+ line(demo?'ДЕМО · TELEGRAM':'МОЙ TELEGRAM',200,48);line('2026',960,230,'#ffe365')
+ line('Профиль '+v.score+'/100',1110,92);line('Уровень '+v.level+' из 6',1190,54)
+ line('Подарков за год · '+pretty(v.year),1330,60);line('В коллекции · '+pretty(v.reg)+' обычных',1420,48);line(pretty(v.unique)+' уникальных · TON '+pretty(v.ton),1490,48)
+ line(award(),1590,57,'#ffe365');if(plan.length)line(plan.join(' · '),1670,40)
+ line('@Tvoy2026app',1750,44)
+ const url=c.toDataURL(),a=document.createElement('a');a.href=url;a.download='Telegram-2026.png'
+ const preview=new Image();preview.src=url;preview.style.width='100%'
+ const box=document.createElement('dialog');box.style='width:min(90vw,42vh);border:0;border-radius:20px;background:#0756bf;color:white'
+ box.append(preview);box.insertAdjacentHTML('beforeend','<small>Сохрани PNG и выбери его в редакторе истории или TikTok.</small><button>Скачать PNG</button><button>Закрыть</button>')
+ box.querySelector('button').onclick=()=>a.click();box.lastChild.onclick=()=>box.remove();document.body.append(box);box.showModal()
+}
+draw()
+
+</script></html>
+
+
+
